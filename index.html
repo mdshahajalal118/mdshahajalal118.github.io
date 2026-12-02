@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohammad Shahjalal | Portfolio</title>
+<meta name="description" content="Portfolio of Mohammad Shahjalal: civil engineer and Ph.D. student in Industrial Engineering at Lamar University. Open-source projects, publications and experience in construction materials and quality control.">
+<style>
+  :root {
+    --bg: #f6f4ef; --surface: #ffffff; --ink: #1d2327; --muted: #5b6770;
+    --line: #dcd8cf; --accent: #1f6f78; --accent-ink: #ffffff; --tag: #e7efef;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14181b; --surface: #1c2226; --ink: #e8eaeb; --muted: #9aa5ad;
+      --line: #2e373d; --accent: #6fc3cb; --accent-ink: #0f1518; --tag: #233237;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 17px/1.65 -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { text-decoration-thickness: 2px; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+  header.top { border-bottom: 1px solid var(--line); background: var(--surface); }
+  nav { display: flex; flex-wrap: wrap; gap: 6px 22px; padding: 14px 0; font-size: 15px; }
+  nav a { color: var(--muted); text-decoration: none; }
+  nav a:hover { color: var(--accent); }
+  .hero { padding: 64px 0 44px; }
+  .eyebrow { font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+  h1 { font: 700 clamp(34px, 6vw, 52px)/1.1 Georgia, "Times New Roman", serif; margin: 10px 0 14px; letter-spacing: -.01em; }
+  .lede { font-size: 20px; color: var(--muted); max-width: 40em; margin: 0 0 26px; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn {
+    display: inline-block; padding: 9px 16px; border-radius: 6px; border: 1px solid var(--line);
+    background: var(--surface); color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 600;
+  }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .btn:hover { border-color: var(--accent); }
+  section { padding: 38px 0; border-top: 1px solid var(--line); }
+  h2 { font: 700 26px/1.2 Georgia, "Times New Roman", serif; margin: 0 0 16px; }
+  h3 { font-size: 18px; margin: 0 0 6px; }
+  p { margin: 0 0 14px; }
+  .endeavor {
+    border-left: 4px solid var(--accent); background: var(--surface); padding: 16px 20px;
+    font: italic 19px/1.55 Georgia, "Times New Roman", serif; margin: 0 0 16px;
+  }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 18px 18px 16px; display: flex; flex-direction: column; }
+  .card p { font-size: 15.5px; color: var(--muted); flex: 1; }
+  .tag { display: inline-block; font-size: 12.5px; background: var(--tag); color: var(--ink); border-radius: 999px; padding: 2px 10px; margin: 0 0 10px; align-self: flex-start; }
+  .card a.more { font-size: 15px; font-weight: 600; }
+  .note { font-size: 15px; color: var(--muted); }
+  ol.pubs { padding-left: 22px; margin: 0; }
+  ol.pubs li { margin: 0 0 12px; }
+  ol.pubs .venue { color: var(--muted); }
+  dl.timeline { display: grid; grid-template-columns: 110px 1fr; gap: 10px 18px; margin: 0; }
+  dl.timeline dt { color: var(--muted); font-variant-numeric: tabular-nums; }
+  dl.timeline dd { margin: 0; }
+  dl.timeline dd span { color: var(--muted); }
+  ul.plain { margin: 0; padding-left: 20px; }
+  footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--muted); font-size: 14.5px; }
+  @media (max-width: 560px) {
+    .hero { padding: 40px 0 30px; }
+    dl.timeline { grid-template-columns: 1fr; gap: 2px; }
+    dl.timeline dd { margin-bottom: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <nav aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#tools">Projects</a>
+      <a href="#publications">Publications</a>
+      <a href="#background">Background</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="hero">
+    <div class="eyebrow">Portfolio · Civil and Industrial Engineering</div>
+    <h1>Mohammad Shahjalal</h1>
+    <p class="lede">Civil engineer with more than twenty-four years in construction, quality control and materials testing, now a Ph.D. student in Industrial Engineering at Lamar University. This site collects my projects, publications and experience.</p>
+    <div class="links">
+      <a class="btn primary" href="https://github.com/mdshahajalal118">GitHub</a>
+      <a class="btn" href="https://scholar.google.com/citations?user=noIp_y8AAAAJ">Google Scholar</a>
+      <a class="btn" href="https://www.linkedin.com/in/mohammad-shahjalal-766b72242/">LinkedIn</a>
+    </div>
+  </div>
+
+  <section id="about">
+    <h2>About</h2>
+    <p>I am a civil engineer by training and practice. For most of my career I worked on site: structural design and supervision, quality control, and the testing of concrete and other construction materials, first in Bangladesh and Qatar and more recently in the United States.</p>
+    <p>That work left me with a practical question. An engineer who wants to replace part of the cement in a concrete mix with slag or fly ash has a test standard for every property, but no simple way to weigh strength, durability, cost and carbon against each other. In my doctoral study I am applying statistical quality control, reliability analysis and machine learning to that question, and publishing what I build as open-source software.</p>
+    <div class="cards" style="margin-top:20px">
+      <div class="card"><h3>Materials testing</h3><p>Field and laboratory testing of soils, concrete, asphalt and aggregates to ASTM, AASHTO, ACI and state transportation requirements.</p></div>
+      <div class="card"><h3>Construction quality control</h3><p>More than eight years as Engineer's Representative, running the site quality-control system and supervising concrete testing.</p></div>
+      <div class="card"><h3>Structures and project delivery</h3><p>Structural design and analysis, construction supervision and project management on building and bridge projects.</p></div>
+    </div>
+  </section>
+
+  <section id="tools">
+    <h2>Projects</h2>
+    <p class="note">Three open-source research prototypes, version 0.1, published in December 2026 under the MIT licence. They follow a concrete mix through its life: choosing it, checking it on site, and estimating how long it will last. They are not design tools: each repository states what it can and cannot do. The first versions were written with AI coding assistance.</p>
+    <div class="cards">
+      <div class="card">
+        <span class="tag">Before construction</span>
+        <h3>Sustainable Materials Selector</h3>
+        <p>Ranks candidate concrete mixes on the probability of reaching the required strength, embodied carbon and cost. The strength model is trained on 1,030 laboratory results and reaches R² 0.89 on mixes it has not seen.</p>
+        <a class="more" href="https://github.com/mdshahajalal118/sustainable-materials-selector">View repository</a>
+      </div>
+      <div class="card">
+        <span class="tag">During construction</span>
+        <h3>Concrete Acceptance Checker</h3>
+        <p>Works out how many strength tests a placement needs, applies the acceptance rules and a control chart to the results, and flags results that are lower than expected for the mix.</p>
+        <a class="more" href="https://github.com/mdshahajalal118/concrete-acceptance-checker">View repository</a>
+      </div>
+      <div class="card">
+        <span class="tag">In service</span>
+        <h3>Coastal Service-Life Estimator</h3>
+        <p>Estimates the years until reinforcing steel starts to corrode in concrete near the sea, with a range for uncertainty, and compares mixes and cover depths using a machine-learning copy of the simulation.</p>
+        <a class="more" href="https://github.com/mdshahajalal118/coastal-service-life-estimator">View repository</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="publications">
+    <h2>Selected publications</h2>
+    <p class="note">Papers on construction materials and resilient design. A full list, including co-authored work in other fields, is on <a href="https://scholar.google.com/citations?user=noIp_y8AAAAJ">Google Scholar</a>, where my work had been cited 455 times as of December 1, 2026.</p>
+    <ol class="pubs">
+      <li>Shahjalal, M., Yahia, A. K. M., and Rahaman, T. (2025). AI-driven sustainable infrastructure: smart materials for climate-resilient urban design. <span class="venue">American Journal of Advanced Technology and Engineering Solutions, 1(01).</span></li>
+      <li>Yahia, A. K. M., and Shahjalal, M. (2025). Recent developments and challenges in fracture mechanics–based fatigue life prediction. <span class="venue">Global Perspectives in Science and Scholarship, 1(01).</span></li>
+      <li>Shahjalal, M., Yahia, A. K. M., Morshed, A. S. M., and Tanha, N. I. (2024). Earthquake-resistant building design: innovations and challenges. <span class="venue">Global Mainstream Journal of Innovation, Engineering &amp; Emerging Technology, 3(4), 101–119.</span></li>
+      <li>Yahia, A. K. M., Rahman, M. M., Shahjalal, M., and Morshed, A. S. M. (2024). Sustainable materials selection in building design and construction. <span class="venue">International Journal of Science and Engineering, 1(4), 106–119.</span></li>
+      <li>Morshed, A. S. M., Manjur, K. A., Shahjalal, M., and Yahia, A. K. M. (2024). Optimizing energy efficiency: a comprehensive analysis of building design parameters. <span class="venue">Academic Journal on Science, Technology, Engineering &amp; Mathematics Education, 4(4), 54–73.</span></li>
+      <li>Yahia, A. K. M., Rahman, M. M., Shahjalal, M., and Morshed, A. S. M. (2024). Implementing flood-resistant design strategies in coastal regions. <span class="venue">Journal of Science and Engineering Research, 1(1), 1–20.</span></li>
+      <li>Yahia, A. K. M., Zihad, F. S., Kabir, M. E., Shahjalal, M., and Al-Arafat, M. (2024). The integration of material recycling and green building principles for advance sustainable materials management. <span class="venue">5th African International Conference on Industrial Engineering and Operations Management.</span></li>
+    </ol>
+  </section>
+
+  <section id="background">
+    <h2>Background</h2>
+    <h3>Education</h3>
+    <dl class="timeline">
+      <dt>2026 – present</dt><dd>Ph.D. student, Industrial Engineering <span>· Lamar University, Beaumont, Texas</span></dd>
+      <dt>2024</dt><dd>Master of Engineering, Industrial Engineering <span>· Lamar University</span></dd>
+      <dt>1998</dt><dd>B.Sc., Civil Engineering <span>· Dhaka University of Engineering &amp; Technology, Bangladesh</span></dd>
+    </dl>
+    <h3 style="margin-top:26px">Experience</h3>
+    <dl class="timeline">
+      <dt>2025 – 2026</dt><dd>Field Inspector <span>· Dulles Geotechnical and Materials Testing Services, Virginia. Field and laboratory testing of soils, concrete, asphalt and aggregates on public projects in Virginia, Maryland and Washington, D.C.</span></dd>
+      <dt>2015 – 2023</dt><dd>Senior Civil Engineer and Engineer's Representative <span>· Dimensions Engineering Consultant, Qatar. Site quality-control system and supervision of concrete testing.</span></dd>
+      <dt>1998 – 2014</dt><dd>Engineering and project roles in Qatar and Bangladesh <span>· structural design, construction supervision and project management, beginning on the Jamuna Bridge Project.</span></dd>
+    </dl>
+    <h3 style="margin-top:26px">Memberships and certifications</h3>
+    <ul class="plain">
+      <li>Member, American Society of Civil Engineers (ASCE) and its Structural Engineering Institute (SEI)</li>
+      <li>Project Management Professional (PMP)</li>
+      <li>OSHA 30-hour and 10-hour safety training</li>
+    </ul>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>I welcome questions about my projects and am glad to hear from engineers, laboratories and agencies who would like to try them on real records. The quickest way to reach me is through <a href="https://www.linkedin.com/in/mohammad-shahjalal-766b72242/">LinkedIn</a>, or by opening an issue on the relevant <a href="https://github.com/mdshahajalal118">GitHub</a> repository.</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">Mohammad Shahjalal · Beaumont, Texas · Last updated December 2026</div>
+</footer>
+
+</body>
+</html>
