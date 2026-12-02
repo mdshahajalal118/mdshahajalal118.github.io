@@ -6,136 +6,232 @@
 <title>Mohammad Shahjalal | Portfolio</title>
 <meta name="description" content="Portfolio of Mohammad Shahjalal: civil engineer and Ph.D. student in Industrial Engineering at Lamar University. Open-source projects, publications and experience in construction materials and quality control.">
 <style>
+  /* The accent hue drifts slowly round the colour wheel; everything coloured follows it. */
+  @property --h { syntax: "<number>"; inherits: true; initial-value: 200; }
+  @keyframes hue { from { --h: 200; } to { --h: 560; } }
+  @keyframes drift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
   :root {
-    --bg: #f6f4ef; --surface: #ffffff; --ink: #1d2327; --muted: #5b6770;
-    --line: #dcd8cf; --accent: #1f6f78; --accent-ink: #ffffff; --tag: #e7efef;
+    --h: 200;
+    --bg: #f7f8fb; --surface: #ffffff; --ink: #141a24; --muted: #5a6474; --line: #e2e6ee;
+    --accent: hsl(var(--h) 78% 42%);
+    --accent-2: hsl(calc(var(--h) + 60) 82% 52%);
+    --accent-3: hsl(calc(var(--h) + 150) 85% 55%);
+    --soft: hsl(var(--h) 90% 95%);
+    --shadow: 0 10px 30px rgba(20, 30, 60, .08);
+    animation: hue 48s linear infinite;
+  }
+  :root[data-theme="dark"] {
+    --bg: #0c1018; --surface: #151b27; --ink: #eef1f6; --muted: #9aa5b8; --line: #263043;
+    --accent: hsl(var(--h) 85% 66%);
+    --accent-2: hsl(calc(var(--h) + 60) 88% 68%);
+    --accent-3: hsl(calc(var(--h) + 150) 90% 68%);
+    --soft: hsl(var(--h) 45% 16%);
+    --shadow: 0 10px 30px rgba(0, 0, 0, .45);
   }
   @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #14181b; --surface: #1c2226; --ink: #e8eaeb; --muted: #9aa5ad;
-      --line: #2e373d; --accent: #6fc3cb; --accent-ink: #0f1518; --tag: #233237;
+    :root:not([data-theme="light"]) {
+      --bg: #0c1018; --surface: #151b27; --ink: #eef1f6; --muted: #9aa5b8; --line: #263043;
+      --accent: hsl(var(--h) 85% 66%);
+      --accent-2: hsl(calc(var(--h) + 60) 88% 68%);
+      --accent-3: hsl(calc(var(--h) + 150) 90% 68%);
+      --soft: hsl(var(--h) 45% 16%);
+      --shadow: 0 10px 30px rgba(0, 0, 0, .45);
     }
   }
+
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
     margin: 0; background: var(--bg); color: var(--ink);
-    font: 17px/1.65 -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font: 17px/1.65 "Segoe UI", -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
   }
-  a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-  a:hover { text-decoration-thickness: 2px; }
-  .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
-  header.top { border-bottom: 1px solid var(--line); background: var(--surface); }
-  nav { display: flex; flex-wrap: wrap; gap: 6px 22px; padding: 14px 0; font-size: 15px; }
-  nav a { color: var(--muted); text-decoration: none; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+
+  /* ---------- top bar ---------- */
+  header.top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; gap: 18px; padding: 12px 0; }
+  .brand { font-weight: 800; letter-spacing: .02em; text-decoration: none; background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  nav { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-left: auto; font-size: 15px; }
+  nav a { color: var(--muted); text-decoration: none; font-weight: 600; }
   nav a:hover { color: var(--accent); }
-  .hero { padding: 64px 0 44px; }
-  .eyebrow { font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
-  h1 { font: 700 clamp(34px, 6vw, 52px)/1.1 Georgia, "Times New Roman", serif; margin: 10px 0 14px; letter-spacing: -.01em; }
-  .lede { font-size: 20px; color: var(--muted); max-width: 40em; margin: 0 0 26px; }
+  .toggle { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 14px; cursor: pointer; }
+  .toggle:hover { border-color: var(--accent); }
+
+  /* ---------- hero ---------- */
+  .hero {
+    position: relative; overflow: hidden; color: #fff;
+    background: linear-gradient(120deg, hsl(var(--h) 80% 30%), hsl(calc(var(--h) + 60) 78% 38%), hsl(calc(var(--h) + 150) 75% 40%), hsl(calc(var(--h) + 240) 78% 34%));
+    background-size: 300% 300%; animation: drift 16s ease-in-out infinite;
+  }
+  .hero::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 85% 15%, rgba(255,255,255,.22), transparent 45%), radial-gradient(circle at 10% 90%, rgba(0,0,0,.28), transparent 50%); pointer-events: none; }
+  .hero-inner { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; padding: 70px 0 64px; }
+  .eyebrow { font-size: 13.5px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; opacity: .9; }
+  h1 { font-size: clamp(38px, 7vw, 66px); line-height: 1.04; margin: 12px 0 16px; letter-spacing: -.02em; font-weight: 800; }
+  .lede { font-size: clamp(18px, 2.4vw, 21px); max-width: 34em; margin: 0 0 28px; opacity: .95; }
   .links { display: flex; flex-wrap: wrap; gap: 10px; }
-  .btn {
-    display: inline-block; padding: 9px 16px; border-radius: 6px; border: 1px solid var(--line);
-    background: var(--surface); color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 600;
-  }
-  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-  .btn:hover { border-color: var(--accent); }
-  section { padding: 38px 0; border-top: 1px solid var(--line); }
-  h2 { font: 700 26px/1.2 Georgia, "Times New Roman", serif; margin: 0 0 16px; }
-  h3 { font-size: 18px; margin: 0 0 6px; }
+  .btn { display: inline-block; padding: 10px 18px; border-radius: 999px; text-decoration: none; font-weight: 700; font-size: 15px; border: 1.5px solid rgba(255,255,255,.7); color: #fff; transition: transform .15s, background .15s; }
+  .btn:hover { transform: translateY(-2px); background: rgba(255,255,255,.16); }
+  .btn.primary { background: #fff; color: hsl(var(--h) 80% 28%); border-color: #fff; }
+  .btn.primary:hover { background: #fff; }
+  .photo { position: relative; width: 220px; height: 220px; }
+  .photo::before { content: ""; position: absolute; inset: -8px; border-radius: 50%; background: conic-gradient(from 0deg, #fff, hsl(calc(var(--h) + 150) 95% 70%), hsl(calc(var(--h) + 60) 95% 72%), #fff); animation: spin 9s linear infinite; }
+  .photo img { position: relative; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: 5px solid rgba(255,255,255,.95); display: block; box-shadow: 0 18px 40px rgba(0,0,0,.35); }
+
+  /* ---------- stats ---------- */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: -34px auto 0; position: relative; z-index: 2; }
+  .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 16px; text-align: center; box-shadow: var(--shadow); }
+  .stat b { display: block; font-size: clamp(28px, 4.4vw, 40px); line-height: 1.1; font-weight: 800; background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; font-variant-numeric: tabular-nums; }
+  .stat span { font-size: 14px; color: var(--muted); }
+
+  /* ---------- sections ---------- */
+  section { padding: 56px 0 8px; }
+  h2 { font-size: clamp(26px, 4vw, 34px); margin: 0 0 6px; letter-spacing: -.01em; font-weight: 800; }
+  h2::after { content: ""; display: block; width: 64px; height: 5px; border-radius: 5px; margin-top: 10px; background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3)); }
+  h3 { font-size: 18.5px; margin: 0 0 6px; }
   p { margin: 0 0 14px; }
-  .endeavor {
-    border-left: 4px solid var(--accent); background: var(--surface); padding: 16px 20px;
-    font: italic 19px/1.55 Georgia, "Times New Roman", serif; margin: 0 0 16px;
-  }
-  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
-  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 18px 18px 16px; display: flex; flex-direction: column; }
+  .intro { margin-top: 18px; max-width: 46em; }
+  .note { font-size: 15.5px; color: var(--muted); max-width: 48em; margin-top: 16px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 22px; }
+  .card { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px 20px 18px; display: flex; flex-direction: column; overflow: hidden; box-shadow: var(--shadow); transition: transform .2s, box-shadow .2s, border-color .2s; }
+  .card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+  .card:nth-child(2)::before { background: linear-gradient(90deg, var(--accent-2), var(--accent-3)); }
+  .card:nth-child(3)::before { background: linear-gradient(90deg, var(--accent-3), var(--accent)); }
+  .card:hover { transform: translateY(-6px); border-color: var(--accent); }
   .card p { font-size: 15.5px; color: var(--muted); flex: 1; }
-  .tag { display: inline-block; font-size: 12.5px; background: var(--tag); color: var(--ink); border-radius: 999px; padding: 2px 10px; margin: 0 0 10px; align-self: flex-start; }
-  .card a.more { font-size: 15px; font-weight: 600; }
-  .note { font-size: 15px; color: var(--muted); }
-  ol.pubs { padding-left: 22px; margin: 0; }
-  ol.pubs li { margin: 0 0 12px; }
-  ol.pubs .venue { color: var(--muted); }
-  dl.timeline { display: grid; grid-template-columns: 110px 1fr; gap: 10px 18px; margin: 0; }
-  dl.timeline dt { color: var(--muted); font-variant-numeric: tabular-nums; }
-  dl.timeline dd { margin: 0; }
-  dl.timeline dd span { color: var(--muted); }
-  ul.plain { margin: 0; padding-left: 20px; }
-  footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--muted); font-size: 14.5px; }
-  @media (max-width: 560px) {
-    .hero { padding: 40px 0 30px; }
-    dl.timeline { grid-template-columns: 1fr; gap: 2px; }
-    dl.timeline dd { margin-bottom: 12px; }
+  .step { font-size: 12.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+  .big { font-size: 30px; font-weight: 800; line-height: 1; margin: 2px 0 10px; color: var(--ink); }
+  .big small { font-size: 14px; font-weight: 600; color: var(--muted); }
+  .more { font-weight: 700; text-decoration: none; }
+  .more:hover { text-decoration: underline; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .chip { background: var(--soft); color: var(--ink); border-radius: 999px; padding: 6px 14px; font-size: 14.5px; font-weight: 600; }
+  ol.pubs { list-style: none; padding: 0; margin: 22px 0 0; counter-reset: p; }
+  ol.pubs li { counter-increment: p; position: relative; padding: 14px 16px 14px 62px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); margin-bottom: 10px; }
+  ol.pubs li::before { content: counter(p); position: absolute; left: 16px; top: 14px; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 14px; color: #fff; background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+  ol.pubs .venue { color: var(--muted); display: block; font-size: 15px; }
+  .timeline { position: relative; margin: 22px 0 0; padding-left: 26px; border-left: 3px solid var(--line); }
+  .timeline div { position: relative; padding: 0 0 20px; }
+  .timeline div::before { content: ""; position: absolute; left: -35px; top: 6px; width: 15px; height: 15px; border-radius: 50%; background: var(--accent); border: 3px solid var(--bg); }
+  .timeline time { font-size: 13.5px; font-weight: 800; letter-spacing: .06em; color: var(--accent); text-transform: uppercase; }
+  .timeline strong { display: block; font-size: 17.5px; }
+  .timeline span { color: var(--muted); font-size: 15.5px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 34px; }
+  .contact { margin: 56px 0 0; border-radius: 20px; padding: 36px 28px; color: #fff; text-align: center;
+    background: linear-gradient(120deg, hsl(var(--h) 80% 32%), hsl(calc(var(--h) + 60) 78% 40%), hsl(calc(var(--h) + 150) 75% 42%)); background-size: 250% 250%; animation: drift 14s ease-in-out infinite; }
+  .contact h2 { color: #fff; } .contact h2::after { background: #fff; margin-inline: auto; }
+  .contact p { max-width: 38em; margin: 16px auto 20px; opacity: .96; }
+  .contact .links { justify-content: center; }
+  footer { padding: 30px 0 44px; color: var(--muted); font-size: 14.5px; text-align: center; }
+  .reveal { opacity: 0; }
+  .reveal.in { animation: rise .7s ease both; }
+
+  @media (max-width: 760px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 26px; padding: 44px 0 60px; text-align: center; }
+    .photo { width: 170px; height: 170px; margin: 0 auto; order: -1; }
+    .lede { margin-inline: auto; } .links { justify-content: center; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .two { grid-template-columns: 1fr; gap: 10px; }
+    nav { display: none; }
+    .bar { justify-content: space-between; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root, .hero, .contact, .photo::before { animation: none; }
+    .reveal { opacity: 1; } .reveal.in { animation: none; }
+    html { scroll-behavior: auto; }
   }
 </style>
 </head>
 <body>
 
 <header class="top">
-  <div class="wrap">
+  <div class="wrap bar">
+    <a class="brand" href="#top">M. Shahjalal</a>
     <nav aria-label="Sections">
       <a href="#about">About</a>
-      <a href="#tools">Projects</a>
+      <a href="#projects">Projects</a>
       <a href="#publications">Publications</a>
       <a href="#background">Background</a>
       <a href="#contact">Contact</a>
     </nav>
+    <button class="toggle" id="theme" type="button" aria-label="Switch between light and dark colours">Dark</button>
   </div>
 </header>
 
+<div class="hero" id="top">
+  <div class="wrap hero-inner">
+    <div>
+      <div class="eyebrow">Civil engineer · Industrial engineering researcher</div>
+      <h1>Mohammad Shahjalal</h1>
+      <p class="lede">Twenty-four years on construction sites taught me how concrete behaves. Now I build open tools that help engineers choose it, check it and predict how long it will last.</p>
+      <div class="links">
+        <a class="btn primary" href="#projects">See my projects</a>
+        <a class="btn" href="https://github.com/mdshahajalal118">GitHub</a>
+        <a class="btn" href="https://scholar.google.com/citations?user=noIp_y8AAAAJ">Google Scholar</a>
+        <a class="btn" href="https://www.linkedin.com/in/mohammad-shahjalal-766b72242/">LinkedIn</a>
+      </div>
+    </div>
+    <div class="photo"><img src="photo.jpg" alt="Portrait of Mohammad Shahjalal" width="256" height="256"></div>
+  </div>
+</div>
+
 <main class="wrap">
 
-  <div class="hero">
-    <div class="eyebrow">Portfolio · Civil and Industrial Engineering</div>
-    <h1>Mohammad Shahjalal</h1>
-    <p class="lede">Civil engineer with more than twenty-four years in construction, quality control and materials testing, now a Ph.D. student in Industrial Engineering at Lamar University. This site collects my projects, publications and experience.</p>
-    <div class="links">
-      <a class="btn primary" href="https://github.com/mdshahajalal118">GitHub</a>
-      <a class="btn" href="https://scholar.google.com/citations?user=noIp_y8AAAAJ">Google Scholar</a>
-      <a class="btn" href="https://www.linkedin.com/in/mohammad-shahjalal-766b72242/">LinkedIn</a>
-    </div>
+  <div class="stats" aria-label="Key figures">
+    <div class="stat"><b data-count="24" data-suffix="+">24+</b><span>years in engineering practice</span></div>
+    <div class="stat"><b data-count="455">455</b><span>citations on Google Scholar, Dec 2026</span></div>
+    <div class="stat"><b data-count="13">13</b><span>published papers</span></div>
+    <div class="stat"><b data-count="3">3</b><span>open-source tools</span></div>
   </div>
 
-  <section id="about">
+  <section id="about" class="reveal">
     <h2>About</h2>
-    <p>I am a civil engineer by training and practice. For most of my career I worked on site: structural design and supervision, quality control, and the testing of concrete and other construction materials, first in Bangladesh and Qatar and more recently in the United States.</p>
-    <p>That work left me with a practical question. An engineer who wants to replace part of the cement in a concrete mix with slag or fly ash has a test standard for every property, but no simple way to weigh strength, durability, cost and carbon against each other. In my doctoral study I am applying statistical quality control, reliability analysis and machine learning to that question, and publishing what I build as open-source software.</p>
-    <div class="cards" style="margin-top:20px">
-      <div class="card"><h3>Materials testing</h3><p>Field and laboratory testing of soils, concrete, asphalt and aggregates to ASTM, AASHTO, ACI and state transportation requirements.</p></div>
-      <div class="card"><h3>Construction quality control</h3><p>More than eight years as Engineer's Representative, running the site quality-control system and supervising concrete testing.</p></div>
-      <div class="card"><h3>Structures and project delivery</h3><p>Structural design and analysis, construction supervision and project management on building and bridge projects.</p></div>
+    <p class="intro">I am a civil engineer by training and practice, and a Ph.D. student in Industrial Engineering at Lamar University in Beaumont, Texas. For most of my career I worked on site: structural design and supervision, quality control, and the testing of concrete and other construction materials, first in Bangladesh and Qatar and more recently in the United States.</p>
+    <p class="intro">That work left me with a practical question. An engineer who wants to replace part of the cement in a concrete mix with slag or fly ash has a test standard for every property, but no simple way to weigh strength, durability, cost and carbon against each other. I am applying statistical quality control, reliability analysis and machine learning to that question, and publishing what I build as open-source software.</p>
+    <div class="chips">
+      <span class="chip">Materials testing</span>
+      <span class="chip">Construction quality control</span>
+      <span class="chip">Structural design and supervision</span>
+      <span class="chip">Project management</span>
+      <span class="chip">Reliability analysis</span>
+      <span class="chip">Machine learning on test data</span>
     </div>
   </section>
 
-  <section id="tools">
+  <section id="projects" class="reveal">
     <h2>Projects</h2>
-    <p class="note">Three open-source research prototypes, version 0.1, published in December 2026 under the MIT licence. They follow a concrete mix through its life: choosing it, checking it on site, and estimating how long it will last. They are not design tools: each repository states what it can and cannot do. The first versions were written with AI coding assistance.</p>
+    <p class="note">Three open-source research prototypes that follow a concrete mix through its life. Version 0.1, published December 2026 under the MIT licence. They are not design tools: each repository states what it can and cannot do. The first versions were written with AI coding assistance.</p>
     <div class="cards">
       <div class="card">
-        <span class="tag">Before construction</span>
+        <div class="step">01 · Before construction</div>
         <h3>Sustainable Materials Selector</h3>
-        <p>Ranks candidate concrete mixes on the probability of reaching the required strength, embodied carbon and cost. The strength model is trained on 1,030 laboratory results and reaches R² 0.89 on mixes it has not seen.</p>
-        <a class="more" href="https://github.com/mdshahajalal118/sustainable-materials-selector">View repository</a>
+        <div class="big">R² 0.89 <small>on unseen mixes</small></div>
+        <p>Ranks candidate concrete mixes on the probability of reaching the required strength, embodied carbon and cost. The strength model is trained on 1,030 laboratory results.</p>
+        <a class="more" href="https://github.com/mdshahajalal118/sustainable-materials-selector">View on GitHub →</a>
       </div>
       <div class="card">
-        <span class="tag">During construction</span>
+        <div class="step">02 · During construction</div>
         <h3>Concrete Acceptance Checker</h3>
-        <p>Works out how many strength tests a placement needs, applies the acceptance rules and a control chart to the results, and flags results that are lower than expected for the mix.</p>
-        <a class="more" href="https://github.com/mdshahajalal118/concrete-acceptance-checker">View repository</a>
+        <div class="big">3 checks <small>on every result</small></div>
+        <p>Works out how many strength tests a placement needs, then applies the acceptance rules, a control chart and a model check that flags results lower than expected for the mix.</p>
+        <a class="more" href="https://github.com/mdshahajalal118/concrete-acceptance-checker">View on GitHub →</a>
       </div>
       <div class="card">
-        <span class="tag">In service</span>
+        <div class="step">03 · In service</div>
         <h3>Coastal Service-Life Estimator</h3>
+        <div class="big">3,000 <small>simulated designs</small></div>
         <p>Estimates the years until reinforcing steel starts to corrode in concrete near the sea, with a range for uncertainty, and compares mixes and cover depths using a machine-learning copy of the simulation.</p>
-        <a class="more" href="https://github.com/mdshahajalal118/coastal-service-life-estimator">View repository</a>
+        <a class="more" href="https://github.com/mdshahajalal118/coastal-service-life-estimator">View on GitHub →</a>
       </div>
     </div>
   </section>
 
-  <section id="publications">
+  <section id="publications" class="reveal">
     <h2>Selected publications</h2>
-    <p class="note">Papers on construction materials and resilient design. A full list, including co-authored work in other fields, is on <a href="https://scholar.google.com/citations?user=noIp_y8AAAAJ">Google Scholar</a>, where my work had been cited 455 times as of December 1, 2026.</p>
+    <p class="note">Papers on construction materials and resilient design. The full list, including co-authored work in other fields, is on <a href="https://scholar.google.com/citations?user=noIp_y8AAAAJ">Google Scholar</a>, where my work had been cited 455 times as of December 1, 2026.</p>
     <ol class="pubs">
       <li>Shahjalal, M., Yahia, A. K. M., and Rahaman, T. (2025). AI-driven sustainable infrastructure: smart materials for climate-resilient urban design. <span class="venue">American Journal of Advanced Technology and Engineering Solutions, 1(01).</span></li>
       <li>Yahia, A. K. M., and Shahjalal, M. (2025). Recent developments and challenges in fracture mechanics–based fatigue life prediction. <span class="venue">Global Perspectives in Science and Scholarship, 1(01).</span></li>
@@ -147,38 +243,94 @@
     </ol>
   </section>
 
-  <section id="background">
+  <section id="background" class="reveal">
     <h2>Background</h2>
-    <h3>Education</h3>
-    <dl class="timeline">
-      <dt>2026 – present</dt><dd>Ph.D. student, Industrial Engineering <span>· Lamar University, Beaumont, Texas</span></dd>
-      <dt>2024</dt><dd>Master of Engineering, Industrial Engineering <span>· Lamar University</span></dd>
-      <dt>1998</dt><dd>B.Sc., Civil Engineering <span>· Dhaka University of Engineering &amp; Technology, Bangladesh</span></dd>
-    </dl>
-    <h3 style="margin-top:26px">Experience</h3>
-    <dl class="timeline">
-      <dt>2025 – 2026</dt><dd>Field Inspector <span>· Dulles Geotechnical and Materials Testing Services, Virginia. Field and laboratory testing of soils, concrete, asphalt and aggregates on public projects in Virginia, Maryland and Washington, D.C.</span></dd>
-      <dt>2015 – 2023</dt><dd>Senior Civil Engineer and Engineer's Representative <span>· Dimensions Engineering Consultant, Qatar. Site quality-control system and supervision of concrete testing.</span></dd>
-      <dt>1998 – 2014</dt><dd>Engineering and project roles in Qatar and Bangladesh <span>· structural design, construction supervision and project management, beginning on the Jamuna Bridge Project.</span></dd>
-    </dl>
-    <h3 style="margin-top:26px">Memberships and certifications</h3>
-    <ul class="plain">
-      <li>Member, American Society of Civil Engineers (ASCE) and its Structural Engineering Institute (SEI)</li>
-      <li>Project Management Professional (PMP)</li>
-      <li>OSHA 30-hour and 10-hour safety training</li>
-    </ul>
+    <div class="two">
+      <div>
+        <h3 style="margin-top:22px">Experience</h3>
+        <div class="timeline">
+          <div><time>2025 – 2026</time><strong>Field Inspector</strong><span>Dulles Geotechnical and Materials Testing Services, Virginia. Field and laboratory testing of soils, concrete, asphalt and aggregates on public projects in Virginia, Maryland and Washington, D.C.</span></div>
+          <div><time>2015 – 2023</time><strong>Senior Civil Engineer and Engineer's Representative</strong><span>Dimensions Engineering Consultant, Qatar. Site quality-control system and supervision of concrete testing.</span></div>
+          <div><time>1998 – 2014</time><strong>Engineering and project roles</strong><span>Qatar and Bangladesh. Structural design, construction supervision and project management, beginning on the Jamuna Bridge Project.</span></div>
+        </div>
+      </div>
+      <div>
+        <h3 style="margin-top:22px">Education</h3>
+        <div class="timeline">
+          <div><time>2026 – present</time><strong>Ph.D. student, Industrial Engineering</strong><span>Lamar University, Beaumont, Texas</span></div>
+          <div><time>2024</time><strong>Master of Engineering, Industrial Engineering</strong><span>Lamar University</span></div>
+          <div><time>1998</time><strong>B.Sc., Civil Engineering</strong><span>Dhaka University of Engineering &amp; Technology, Bangladesh</span></div>
+        </div>
+        <h3>Memberships and certifications</h3>
+        <div class="chips" style="margin-top:10px">
+          <span class="chip">ASCE member</span>
+          <span class="chip">Structural Engineering Institute</span>
+          <span class="chip">PMP</span>
+          <span class="chip">OSHA 30-hour</span>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <section id="contact">
-    <h2>Contact</h2>
-    <p>I welcome questions about my projects and am glad to hear from engineers, laboratories and agencies who would like to try them on real records. The quickest way to reach me is through <a href="https://www.linkedin.com/in/mohammad-shahjalal-766b72242/">LinkedIn</a>, or by opening an issue on the relevant <a href="https://github.com/mdshahajalal118">GitHub</a> repository.</p>
-  </section>
+  <div class="contact reveal" id="contact">
+    <h2>Let's talk</h2>
+    <p>I welcome questions about my projects and am glad to hear from engineers, laboratories and agencies who would like to try them on real records.</p>
+    <div class="links">
+      <a class="btn primary" href="https://www.linkedin.com/in/mohammad-shahjalal-766b72242/">Message me on LinkedIn</a>
+      <a class="btn" href="https://github.com/mdshahajalal118">Open an issue on GitHub</a>
+    </div>
+  </div>
 
 </main>
 
 <footer>
   <div class="wrap">Mohammad Shahjalal · Beaumont, Texas · Last updated December 2026</div>
 </footer>
+
+<script>
+  // Light / dark switch, remembered on this device.
+  (function () {
+    var root = document.documentElement, btn = document.getElementById("theme"), saved = null;
+    try { saved = localStorage.getItem("theme"); } catch (e) {}
+    function current() {
+      return root.getAttribute("data-theme") || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    }
+    function label() { btn.textContent = current() === "dark" ? "Light" : "Dark"; }
+    if (saved) root.setAttribute("data-theme", saved);
+    label();
+    btn.addEventListener("click", function () {
+      var next = current() === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("theme", next); } catch (e) {}
+      label();
+    });
+  })();
+
+  // Fade sections in as they scroll into view, and count the headline numbers up once.
+  (function () {
+    var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var items = document.querySelectorAll(".reveal");
+    if (still || !("IntersectionObserver" in window)) {
+      items.forEach(function (el) { el.classList.add("in"); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+    }, { threshold: 0.08 });
+    items.forEach(function (el) { io.observe(el); });
+
+    document.querySelectorAll("[data-count]").forEach(function (el) {
+      var end = +el.getAttribute("data-count"), suffix = el.getAttribute("data-suffix") || "", start = null;
+      function tick(ts) {
+        if (start === null) start = ts;
+        var p = Math.min((ts - start) / 1300, 1), eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(end * eased) + suffix;
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+  })();
+</script>
 
 </body>
 </html>
