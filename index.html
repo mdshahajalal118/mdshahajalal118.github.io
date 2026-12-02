@@ -138,6 +138,12 @@
     nav { display: none; }
     .bar { justify-content: space-between; }
   }
+  @media print {
+    :root, .hero, .contact, .photo::before { animation: none; }
+    .reveal { opacity: 1 !important; animation: none !important; }
+    header.top { position: static; }
+    .card, .stat, ol.pubs li { break-inside: avoid; box-shadow: none; }
+  }
   @media (prefers-reduced-motion: reduce) {
     :root, .hero, .contact, .photo::before { animation: none; }
     .reveal { opacity: 1; } .reveal.in { animation: none; }
